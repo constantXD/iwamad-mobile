@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { FirebaseError } from 'firebase/app';
-import { router } from 'expo-router';
-import { authErrorMessage, signIn, signUp } from '../src/lib/auth';
+import { useState } from "react";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { FirebaseError } from "firebase/app";
+import { router } from "expo-router";
+import { authErrorMessage, signIn, signUp } from "../src/lib/auth";
 
 export default function LoginScreen() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit(action: typeof signIn) {
-    setError('');
+    setError("");
     setBusy(true);
     try {
       await action(email, password);
       if (router.canGoBack()) {
         router.back();
       } else {
-        router.replace('/account');
+        router.replace("/account");
       }
     } catch (e) {
-      setError(authErrorMessage(e instanceof FirebaseError ? e.code : ''));
+      setError(authErrorMessage(e instanceof FirebaseError ? e.code : ""));
     } finally {
       setBusy(false);
     }
@@ -80,43 +80,43 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     gap: 12,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: "#ccc",
     borderRadius: 8,
     paddingHorizontal: 12,
     minHeight: 44,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   error: {
-    color: '#c62828',
+    color: "#c62828",
     fontSize: 14,
   },
   button: {
     minHeight: 44,
     borderRadius: 8,
-    backgroundColor: '#1976d2',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#2563eb",
+    alignItems: "center",
+    justifyContent: "center",
     paddingHorizontal: 16,
   },
   secondaryButton: {
-    backgroundColor: '#e3f2fd',
+    backgroundColor: "#e3f2fd",
     borderWidth: 1,
-    borderColor: '#1976d2',
+    borderColor: "#2563eb",
   },
   buttonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   secondaryButtonText: {
-    color: '#1976d2',
+    color: "#1976d2",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   disabled: {
     opacity: 0.5,
