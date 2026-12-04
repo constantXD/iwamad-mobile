@@ -1,3 +1,5 @@
+import { initializeAuth } from 'firebase/auth';
+import { persistence } from './authPersistence';
 import { initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
 
@@ -14,3 +16,5 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig);
 export const db = getDatabase(app);
+export const auth = initializeAuth(app, { persistence });
+
