@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import { Link, router } from "expo-router";
 
+const broken: number = 'text';
 export default function Home() {
   const [likes, setLikes] = useState(0);
 
