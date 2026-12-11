@@ -1,24 +1,26 @@
-import { Pressable, Text, StyleSheet, View } from "react-native";
-import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
+import { memo } from 'react';
+import { Pressable, Text, StyleSheet, View } from 'react-native';
+import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Animated, {
   FadeIn,
   FadeOut,
   LinearTransition,
   ZoomIn,
-} from "react-native-reanimated";
-import type { CampusEvent } from "../data/events";
+} from 'react-native-reanimated';
+import type { CampusEvent } from '../data/events';
 
 type EventRowProps = {
   event: CampusEvent;
-  isSaved: boolean;
-  onPress: () => void;
-  onToggleSaved: () => void;
+  saved: boolean;
+  onOpen: (id: number) => void;
+  onToggleSaved: (id: number) => void;
 };
 
-export function EventRow({
+// memo: skip the render when every prop is the same as last time.
+export const EventRow = memo(function EventRow({
   event,
-  isSaved,
-  onPress,
+  saved,
+  onOpen,
   onToggleSaved,
 }: EventRowProps) {
   return (
@@ -33,23 +35,25 @@ export function EventRow({
         renderRightActions={(_progress, _translation, swipeable) => (
           <Pressable
             onPress={() => {
-              onToggleSaved();
+              onToggleSaved(event.id);
               swipeable.close();
             }}
             style={styles.action}
           >
-            <Text style={styles.actionText}>{isSaved ? "Unsave" : "Save"}</Text>
+            <Text style={styles.actionText}>
+              {saved ? 'Unsave' : 'Save'}
+            </Text>
           </Pressable>
         )}
       >
         <Pressable
-          onPress={onPress}
-          onLongPress={onToggleSaved}
+          onPress={() => onOpen(event.id)}
+          onLongPress={() => onToggleSaved(event.id)}
           style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
         >
           <View style={styles.row}>
             <Text style={styles.title}>{event.title}</Text>
-            {isSaved && (
+            {saved && (
               <Animated.Text entering={ZoomIn} style={styles.savedBadge}>
                 ★ Saved
               </Animated.Text>
@@ -62,43 +66,43 @@ export function EventRow({
       </Swipeable>
     </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   card: {
     minHeight: 44,
     padding: 12,
     marginVertical: 6,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#e5e7eb",
-    justifyContent: "center",
+    borderColor: '#e5e7eb',
+    justifyContent: 'center',
   },
   cardPressed: {
-    backgroundColor: "#f3f4f6",
-    borderColor: "#9ca3af",
+    backgroundColor: '#f3f4f6',
+    borderColor: '#9ca3af',
   },
   row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   title: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#111827",
+    fontWeight: '600',
+    color: '#111827',
     flex: 1,
   },
   savedBadge: {
     fontSize: 14,
-    fontWeight: "bold",
-    color: "#d97706",
+    fontWeight: 'bold',
+    color: '#d97706',
     marginLeft: 8,
   },
   meta: {
     fontSize: 14,
-    color: "#6b7280",
+    color: '#6b7280',
     marginTop: 4,
   },
   action: {
@@ -106,14 +110,14 @@ const styles = StyleSheet.create({
     marginVertical: 6,
     marginLeft: 8,
     paddingHorizontal: 20,
-    backgroundColor: "#2563eb",
+    backgroundColor: '#2563eb',
     borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   actionText: {
-    color: "#ffffff",
+    color: '#ffffff',
     fontSize: 15,
-    fontWeight: "600",
+    fontWeight: '600',
   },
 });

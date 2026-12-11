@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 import {
   View,
   Text,
@@ -7,17 +7,20 @@ import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
-} from "react-native";
-import { router } from "expo-router";
-import { useEvents } from "../../src/hooks/useEvents";
-import { useSavedIds } from "../../src/hooks/useSavedIds";
-import { EventRow } from "../../src/components/EventRow";
+} from 'react-native';
+import { router } from 'expo-router';
+import { useEvents } from '../../src/hooks/useEvents';
+import { useSavedIds } from '../../src/hooks/useSavedIds';
+import { EventRow } from '../../src/components/EventRow';
+
+function openEvent(id: number) {
+  router.push(`/events/${id}`);
+}
 
 export default function EventsScreen() {
-  const { data, isPending, isError, error, refetch, isRefetching } =
-    useEvents();
+  const { data, isPending, isError, error, refetch, isRefetching } = useEvents();
   const { savedIds, toggleSaved } = useSavedIds();
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
 
   if (isPending) {
     return (
@@ -42,7 +45,7 @@ export default function EventsScreen() {
 
   const events = data ?? [];
   const filteredEvents = events.filter((e) =>
-    e.title.toLowerCase().includes(search.toLowerCase()),
+    e.title.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -64,9 +67,9 @@ export default function EventsScreen() {
         renderItem={({ item }) => (
           <EventRow
             event={item}
-            isSaved={savedIds.includes(item.id)}
-            onPress={() => router.push(`/events/${item.id}`)}
-            onToggleSaved={() => toggleSaved(item.id)}
+            saved={savedIds.includes(item.id)}
+            onOpen={openEvent}
+            onToggleSaved={toggleSaved}
           />
         )}
         ListEmptyComponent={
@@ -78,43 +81,28 @@ export default function EventsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff", padding: 16 },
-  centerContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 16,
-  },
-  stateText: { fontSize: 18, fontWeight: "bold", marginVertical: 8 },
-  errorSubText: {
-    fontSize: 14,
-    color: "#666",
-    marginBottom: 16,
-    textAlign: "center",
-  },
+  container: { flex: 1, backgroundColor: '#fff', padding: 16 },
+  centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 },
+  stateText: { fontSize: 18, fontWeight: 'bold', marginVertical: 8 },
+  errorSubText: { fontSize: 14, color: '#666', marginBottom: 16, textAlign: 'center' },
   retryButton: {
     minHeight: 44,
     minWidth: 120,
-    backgroundColor: "#007AFF",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#007AFF',
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: 16,
     borderRadius: 8,
   },
-  retryButtonText: { color: "#fff", fontSize: 16, fontWeight: "bold" },
+  retryButtonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
   searchInput: {
     height: 44,
-    borderColor: "#ccc",
+    borderColor: '#ccc',
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 12,
     marginBottom: 8,
   },
-  hintText: { fontSize: 14, color: "#555", marginBottom: 12 },
-  emptyText: {
-    textAlign: "center",
-    marginTop: 24,
-    fontSize: 16,
-    color: "#888",
-  },
+  hintText: { fontSize: 14, color: '#555', marginBottom: 12 },
+  emptyText: { textAlign: 'center', marginTop: 24, fontSize: 16, color: '#888' },
 });

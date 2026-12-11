@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 
 export default function Home() {
   const [likes, setLikes] = useState(0);
@@ -28,6 +28,23 @@ export default function Home() {
           <Text style={styles.buttonText}>Events</Text>
         </Pressable>
       </Link>
+
+      <Pressable
+        style={{
+          minHeight: 44,
+          paddingHorizontal: 20,
+          borderRadius: 8,
+          backgroundColor: "#2563eb",
+          alignItems: "center",
+          justifyContent: "center",
+          marginTop: 12,
+        }}
+        onPress={() => router.push("/account")}
+      >
+        <Text style={{ color: "#fff", fontSize: 16, fontWeight: "600" }}>
+          Account
+        </Text>
+      </Pressable>
     </View>
   );
 }
@@ -66,7 +83,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   eventsButton: {
-    backgroundColor: "#059669",
+    backgroundColor: "#2563eb",
   },
   buttonPressed: {
     opacity: 0.8,

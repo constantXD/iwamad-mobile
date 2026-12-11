@@ -1,3 +1,5 @@
+import { useAuth } from '../context/AuthContext';
+import { router } from 'expo-router';
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useChat } from "../hooks/useChat";
@@ -10,6 +12,7 @@ type ChatPanelProps = {
 };
 
 export function ChatPanel({ eventId, eventTitle }: ChatPanelProps) {
+  const { user } = useAuth();
   const { messages, status } = useChat(eventId, eventTitle);
   const [text, setText] = useState("");
 
@@ -32,7 +35,8 @@ export function ChatPanel({ eventId, eventTitle }: ChatPanelProps) {
     <View style={styles.container}>
       <Text style={styles.heading}>Live chat</Text>
 
-      <View style={styles.inputRow}>
+      {user ? (
+        <View style={styles.inputRow}>
         <TextInput
           style={styles.input}
           value={text}
@@ -48,6 +52,21 @@ export function ChatPanel({ eventId, eventTitle }: ChatPanelProps) {
           <Text style={styles.buttonText}>Send</Text>
         </Pressable>
       </View>
+      ) : (
+        <Pressable
+          style={{
+            minHeight: 44,
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: '#1976d2',
+            borderRadius: 8,
+            marginTop: 8,
+          }}
+          onPress={() => router.push('/login')}
+        >
+          <Text style={{ color: '#fff', fontWeight: '600' }}>Sign in to chat</Text>
+        </Pressable>
+      )}
 
       {status === "connecting" && (
         <Text style={styles.statusText}>Connecting</Text>
